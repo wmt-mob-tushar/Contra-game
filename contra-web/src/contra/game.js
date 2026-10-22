@@ -228,7 +228,12 @@ export class ContraGame {
     if (inp.pressed(Btn.START)) { this.togglePause(); return; }
     const p = this.player, level = this.level;
     p.update(inp);
-    if (!p.dead) this.camX = Math.min(level.camEnd, Math.max(this.camX, p.x - 128));
+    // two-way camera: Bill can walk back to earlier parts of the stage; locks on the boss once it wakes up
+    if (!p.dead) {
+      let c = this.camX;
+      if (p.x - c > 128) c = p.x - 128; else if (p.x - c < 96) c = p.x - 96;
+      this.camX = this.boss.active ? level.camEnd : Math.max(0, Math.min(level.camEnd, c));
+    }
 
     if (!this.boss.active && --this.spawnCd <= 0) { this.spawnSoldier(); this.spawnCd = 50 + rndInt(90); }
     for (const c of this.capsules) if (!c.fired && this.camX >= c.def.trigger) {

@@ -192,7 +192,10 @@ class Game {
     p.update(inp);
 
     // camera only scrolls forward, like the original
-    if (!p.dead) { const target = Math.min(L.camEnd, Math.max(this.camX, p.x - 128)); this.camX = target; }
+    if (!p.dead) { // two-way camera (locks on the boss once it wakes up)
+      let c = this.camX; if (p.x - c > 128) c = p.x - 128; else if (p.x - c < 96) c = p.x - 96;
+      this.camX = this.boss?.active ? L.camEnd : Math.max(0, Math.min(L.camEnd, c));
+    }
 
     // spawns
     if (!this.boss.active && --this.spawnCd <= 0) { this.spawnSoldier(); this.spawnCd = 50 + Math.random() * 90; }

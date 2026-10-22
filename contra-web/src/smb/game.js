@@ -177,7 +177,12 @@ export class SmbGame {
     if (wasStar && p.star === 0) this.playMusic(this.musicName);
 
     // camera: only scrolls right, Mario stays slightly left of centre
-    if (this.area.id === 0) this.camX = min(max(this.camX, p.x - 112), this.area.pxWidth - NES_W); else this.camX = 0;
+    // two-way camera: Mario can walk back through the level (the coin room is one fixed screen)
+    if (this.area.id === 0) {
+      let c = this.camX;
+      if (p.x - c > 112) c = p.x - 112; else if (p.x - c < 80) c = p.x - 80;
+      this.camX = max(0, min(c, this.area.pxWidth - NES_W));
+    } else this.camX = 0;
 
     // spawn enemies as the right edge of the screen reaches them
     if (this.area.id === 0) {

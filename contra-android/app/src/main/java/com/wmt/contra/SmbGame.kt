@@ -127,7 +127,12 @@ class SmbGame(ctx: Context, private val assets: SmbAssets, private val prefs: Sh
         if (wasStar && p.star == 0) playMusic(musicName)
 
         // camera: only scrolls right, Mario stays slightly left of centre
-        if (area.id == 0) camX = min(max(camX, p.x - 112f), (area.pxWidth - NES_W).toFloat()) else camX = 0f
+        // two-way camera: Mario can walk back through the level (the coin room is one fixed screen)
+        if (area.id == 0) {
+            var c = camX
+            if (p.x - c > 112f) c = p.x - 112f else if (p.x - c < 80f) c = p.x - 80f
+            camX = c.coerceIn(0f, (area.pxWidth - NES_W).toFloat())
+        } else camX = 0f
 
         // spawn enemies as the right edge of the screen reaches them
         if (area.id == 0) assets.enemies.forEachIndexed { i, d ->

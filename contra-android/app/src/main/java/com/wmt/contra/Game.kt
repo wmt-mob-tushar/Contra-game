@@ -205,7 +205,12 @@ class Game(val assets: Assets, override val audio: Audio, private val prefs: Sha
         if (inp.pressed(Btn.START)) { togglePause(); return }
         val p = player
         p.update(inp)
-        if (!p.dead) camX = min(level.camEnd, max(camX, p.x - 128))
+        // two-way camera: Bill can walk back to earlier parts of the stage; locks on the boss once it wakes up
+        if (!p.dead) {
+            var c = camX
+            if (p.x - c > 128) c = p.x - 128 else if (p.x - c < 96) c = p.x - 96
+            camX = if (boss.active) level.camEnd else c.coerceIn(0f, level.camEnd)
+        }
 
         if (!boss.active && --spawnCd <= 0) { spawnSoldier(); spawnCd = 50 + Random.nextInt(90) }
         for (c in capsules) if (!c.fired && camX >= c.def.trigger) { c.fired = true; enemies += Capsule(this, camX - 16, c.def.y, c.def.drop.first()) }
