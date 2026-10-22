@@ -8,6 +8,7 @@
   <style>
     :root { --bg: #000; --fg: #e8e8f0; --accent: #ffd640; --line: 4px; }
     html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); overflow: hidden; font-family: ui-monospace, monospace; cursor: none; }
+    body.mouse, body.mouse * { cursor: default !important; }
     body { display: grid; place-items: center; }
     #frame { position: relative; background: #000; }
     #frame canvas { width: 100% !important; height: 100% !important; image-rendering: pixelated; display: block; }

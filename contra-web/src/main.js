@@ -128,6 +128,12 @@ function updateBadge(s) {
   el.textContent = s.connected ? `🎮 ${s.name}` : `📱 Contra Pad · code ${s.code} · ${s.ip}`;
   el.classList.toggle('on', !!s.connected);
 }
+// show the mouse arrow while it moves, hide it again after 2.5 s of no movement
+let mouseT = 0;
+window.addEventListener('mousemove', () => {
+  document.body.classList.add('mouse');
+  clearTimeout(mouseT); mouseT = setTimeout(() => document.body.classList.remove('mouse'), 2500);
+});
 window.addEventListener('keydown', (e) => { if (e.code === 'KeyF') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); } });
 
 new Phaser.Game({
