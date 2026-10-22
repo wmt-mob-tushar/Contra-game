@@ -1,0 +1,6 @@
+node_modules
+dist
+.remote-code
+# graphics/maps/music extracted from your own ROMs — local only, never commit
+public/assets
+*.nes

@@ -1,11 +1,12 @@
 # Contra — NES classics remakes + Wi-Fi controller
 
-Three projects that work together:
+Four projects that work together:
 
 | Folder | What | Stack |
 |---|---|---|
 | [`contra-three/`](contra-three) | Contra Stage 1 remake for the browser | Vite, Three.js, postprocessing, GSAP, Howler, Tone.js |
 | [`contra-android/`](contra-android) | **NES Classics** game app: Contra Stage 1 + Super Mario Bros. World 1-1, full NES touch pad, gamepad support, Wi-Fi remote pad host | Kotlin, no dependencies |
+| [`contra-web/`](contra-web) | **NES Classics for the big screen**: same games in the browser on the Phaser engine; a Bun server hosts the Contra Pad over Wi-Fi | Phaser 3, Vite, Bun |
 | [`contra-controller/`](contra-controller) | **Contra Pad**: turns a second phone into a Wi-Fi controller for NES Classics | Kotlin, no dependencies |
 
 ## How they connect
@@ -28,6 +29,7 @@ game full screen (4:3 TV shape); it comes back as soon as the pad disconnects.
 cd contra-android     && ./gradlew assembleDebug   # NES Classics
 cd contra-controller  && ./gradlew assembleDebug   # Contra Pad
 cd contra-three       && bun install && bun run dev
+cd contra-web         && bun install && bun start      # TV / monitor console on :8080
 ```
 
 ## Game assets are not in git
@@ -35,5 +37,6 @@ Graphics, maps and music were extracted locally from the owner's own ROM files w
 scripts in `contra-three/tools/extract` and `contra-android/tools/smb-extract`. They are
 copyrighted (Konami / Nintendo), so they are **gitignored and must not be committed or
 published**. To run the games, point the extraction scripts at your own ROMs; the output
-goes to `contra-three/public/assets` and `contra-android/app/src/main/assets`.
+goes to `contra-three/public/assets` and `contra-android/app/src/main/assets` (copy the latter to
+`contra-web/public/assets` for the web console).
 For personal, non-commercial testing only.

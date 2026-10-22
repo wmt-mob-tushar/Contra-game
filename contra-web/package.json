@@ -1,0 +1,17 @@
+{
+  "name": "nes-classics-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "vite build && bun server.js",
+    "serve": "bun server.js"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "vite": "6.3.5"
+  }
+}
