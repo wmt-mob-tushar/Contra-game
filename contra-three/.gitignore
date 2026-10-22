@@ -1,0 +1,5 @@
+node_modules
+dist
+# Graphics, map and music extracted from the user's own Contra ROM — local use only, never commit/publish.
+public/assets
+*.nes
