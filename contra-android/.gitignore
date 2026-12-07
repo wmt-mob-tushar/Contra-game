@@ -1,0 +1,7 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+# graphics/music extracted from the user's own Contra ROM — local use only
+app/src/main/assets/

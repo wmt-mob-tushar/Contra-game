@@ -1,0 +1,1 @@
+{"name":"smb-extract","type":"module","dependencies":{"jsnes":"^2.0.0","pngjs":"^7.0.0"}}

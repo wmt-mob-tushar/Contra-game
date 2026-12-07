@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contra Three</title>
+  <link rel="icon" href="data:," />
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    canvas { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
+    #loading { position: fixed; inset: 0; display: grid; place-items: center; color: #fcfcfc; font: 12px monospace; letter-spacing: 2px; }
+    #help { position: fixed; left: 0; right: 0; bottom: 6px; text-align: center; color: #555; font: 11px monospace; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="loading">LOADING</div>
+  <div id="help">A/D move · MOUSE aim · LEFT CLICK fire · RIGHT CLICK / SPACE jump · S prone (S+jump drop) · ESC pause · C crt · M mute — or ARROWS + Z/X</div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
